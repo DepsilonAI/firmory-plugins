@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "firmory",
-  "version": "1.1.4",
-  "description": "Build on shared digital assets",
+  "version": "1.2.0",
+  "description": "Save what worked as a skill and use every skill with @firmory",
   "author": {
     "name": "Firmory",
     "url": "https://firmory.ai",
@@ -11,17 +11,20 @@
   "homepage": "https://firmory.ai",
   "keywords": [
     "firmory",
-    "team-workspace",
-    "files",
-    "versions",
-    "sources"
+    "skills",
+    "agent-skills",
+    "team-skills",
+    "open-source",
+    "shared-skills",
+    "memory",
+    "files"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Firmory",
-        "shortDescription": "Build on shared digital assets",
-        "longDescription": "Share project files, AI-generated work, and project context with your team and Codex in one workspace. Find existing work, review recorded decisions and supporting materials, and build on work shared by teammates or created with AI—with less time spent transferring files and explaining project history.\n\nExplore saved project context and relationships between files to understand how work developed and which materials it relies on. Stay informed through Firmory’s related-update notifications when referenced materials change, and check whether your documents, code, or other deliverables need updating.",
+        "shortDescription": "Save and use skills with @firmory",
+        "longDescription": "Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.\n\nSave it in one line — @firmory save this. Steps, tools, files and memory stay together.\n\nInstall once, use every skill — Connect Firmory one time. Every skill is ready in every agent.\n\nAlways the latest version — When a skill gets better, everyone runs the new one.\n\nFor your team, or for everyone — Keep it inside your team, or open-source it.\n\nPick up what others share with you: open a Firmory link, see what is shared with you, or use an open-source skill by its address. Open-source skills can also be downloaded for other AI tools; your team's private skills stay inside Firmory and work in every agent connected to it. Your team's projects, files and their history stay one question away.",
         "developerName": "Firmory",
         "category": "Productivity",
         "capabilities": [
@@ -37,9 +40,9 @@
         "logo": "./assets/logo-blue.png",
         "composerIcon": "./assets/composer-blue.png",
         "defaultPrompt": [
-          "Show me the projects and files available in my workspace",
-          "Find the project brief and summarize its goals and key decisions",
-          "Open \"Welcome.pdf\" and summarize its key points"
+          "@firmory save this as a skill",
+          "Find a skill for writing release notes and use it",
+          "Show me the skills shared with me"
         ]
       },
       "publication": {}
