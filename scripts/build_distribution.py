@@ -58,18 +58,20 @@ def package_file(path, env):
     text = preview_skill_path(text)
     for name, preview_name in PREVIEW_SKILLS.items():
         text = text.replace(f'../{name}/', f'../{preview_name}/')
-    text = text.replace('@Firmory', f'@{PREVIEW_LABEL}')
+    text = re.sub(r'@[Ff]irmory\b(?! Preview)', f'@{PREVIEW_LABEL}', text)
     if path.name == 'SKILL.md':
         name = path.parent.name
         text = text.replace(f'name: {name}\n', f'name: {PREVIEW_SKILLS[name]}\n', 1)
         frontmatter, title, body = text.split('\n\n', 2)
         if name == 'firmory':
+            heading = '## 1. Save what worked as a skill\n\n'
+            if heading not in body:
+                raise ValueError('Firmory skill heading for preview examples not found')
             body = body.replace(
-                '## 2. Turn how you work into a Skill (with receipts, undo, and pause)\n\n',
-                '## 2. Turn how you work into a Skill (with receipts, undo, and pause)\n\n'
-                'Examples: “帮我搜一个做 carousel 的 skill，看看内容并下载”, '
-                '“帮我做一个个人简历网站，然后沉淀到 Firmory”, and '
-                '“沉淀到 Firmory Preview” / “分享这个 skill” request these workflows.\n\n',
+                heading,
+                heading + 'Examples: “帮我做一个个人简历网站，然后沉淀到 Firmory”, '
+                '“把这个存成 skill” and “沉淀到 Firmory Preview” ask to save; '
+                '“帮我搜一个做 carousel 的 skill 来用” asks to use one; “分享这个 skill” asks to share.\n\n',
                 1,
             )
         preview_connection = (
@@ -148,11 +150,11 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
     plugin_path = PLUGIN_PATH
     if env == 'preview':
         portable['name'] = claude['name'] = PREVIEW_NAME
-        portable['description'] = claude['description'] = 'Search, download, capture, and share Skills in the Firmory preview workspace'
+        portable['description'] = claude['description'] = 'Save what worked as a skill and use every skill in the Firmory preview workspace'
         interface = portable['extensions']['com.openai']['interface']
         interface['displayName'] = PREVIEW_LABEL
         interface['shortDescription'] = 'Connect to Firmory preview'
-        interface['longDescription'] = 'Connect to the Firmory preview workspace to search, view, and download Skills, capture workflows with interactive receipts and undo, and share Skills with confirmation cards.'
+        interface['longDescription'] = 'Try Firmory in its preview workspace: turn what worked in a chat into a skill, use your team\'s skills and open-source skills, and share a skill when you are ready.'
         server_name = PREVIEW_SERVER
         plugin_path = f'plugins/{PREVIEW_NAME}'
 
@@ -213,7 +215,7 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
             if not demo_recording_url.startswith('https://'):
                 raise ValueError('The review recording must use a public HTTPS URL')
             openai['review']['demo_recording_url'] = demo_recording_url
-        openai['publication']['release_notes'] = f'Firmory {release_version} connects to your authorized team to compare file versions, trace references, summarize project briefings, and save or revise a checklist with its source versions.'
+        openai['publication']['release_notes'] = f'Firmory {release_version}: save what worked in a chat as a skill with @firmory, use your team\'s skills and open-source skills in every connected agent, always in their latest version, and pick up what others share with you.'
         upload['plugin.json'] = json_bytes(portable)
     if env == 'production':
         all_files = {**marketplace, **upload}

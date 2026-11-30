@@ -1,7 +1,7 @@
 {
   "name": "firmory",
   "version": "1.2.0",
-  "description": "Search, download, capture, and share reusable Skills with your team and AI agents",
+  "description": "Save what worked as a skill and use every skill with @firmory",
   "author": {
     "name": "Firmory",
     "url": "https://firmory.ai",
@@ -11,11 +11,12 @@
   "keywords": [
     "firmory",
     "skills",
-    "sop",
-    "team-workspace",
-    "files",
-    "versions",
-    "sources"
+    "agent-skills",
+    "team-skills",
+    "open-source",
+    "shared-skills",
+    "memory",
+    "files"
   ],
   "displayName": "Firmory",
   "repository": "https://github.com/DepsilonAI/firmory-plugins"

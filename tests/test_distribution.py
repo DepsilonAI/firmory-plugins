@@ -68,11 +68,13 @@ class DistributionTests(unittest.TestCase):
                     reference = next(name for name in archive.namelist() if name.endswith(reference_path))
                     skill = reference.removesuffix('references/production-library.md') + 'SKILL.md'
                     activation = archive.read(skill)
-                    self.assertIn(b'(references/production-library.md#search-inspect-download-and-run-skills)', activation)
+                    self.assertIn(b'(references/production-library.md#save-what-worked-as-a-skill)', activation)
                     self.assertIn(b'../firmory-preview-sync/SKILL.md', activation)
                     self.assertIn('沉淀到 Firmory'.encode(), activation)
                     guide = archive.read(reference)
                     self.assertIn(b'Never upload a Skill ZIP as a fallback', guide)
+                    self.assertIn(b'Only open-source (public) skills are downloaded', guide)
+                    self.assertNotIn(b'workspace_skill', guide)
                     self.assertIn(b'https://app-preview.firmory.ai/#/skills/<item.id>', guide)
                     self.assertNotIn(b'https://app.firmory.ai', guide)
                     for tool in (
@@ -85,9 +87,12 @@ class DistributionTests(unittest.TestCase):
                         self.assertIn(tool, guide)
                     for kind in (b'skills', b'projects', b'files'):
                         self.assertIn(b'/shared/' + kind + b'/{resourceId}/{key}', guide)
-                    self.assertIn(b'#turn-a-task-into-a-skill', activation)
-                    self.assertIn(b'#share-a-skill-from-chat', activation)
-                    self.assertIn(b'#search-inspect-download-and-run-skills', activation)
+                    for anchor in (b'#save-what-worked-as-a-skill', b'#use-a-skill', b'#pull-what-others-shared',
+                                   b'#download-an-open-source-skill', b'#share-a-skill'):
+                        self.assertIn(anchor, activation)
+                    for heading in (b'## Save what worked as a skill', b'## Use a skill', b'## Pull what others shared',
+                                    b'## Download an open-source skill', b'## Share a skill'):
+                        self.assertIn(heading, guide)
                     if path.name.endswith('-codex.zip'):
                         manifest = json.loads(archive.read('plugin.json'))
                         self.assertEqual(path.name, f"firmory-preview-{manifest['version']}-codex.zip")
