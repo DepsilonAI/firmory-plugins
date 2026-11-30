@@ -115,6 +115,9 @@ def package_catalog(path, env, plugin_path):
     catalog['name'] = f'{PREVIEW_NAME}-plugins'
     if 'interface' in catalog:
         catalog['interface']['displayName'] = PREVIEW_LABEL
+    if 'description' in catalog.get('metadata', {}):
+        catalog['metadata']['description'] = re.sub(
+            r'@[Ff]irmory\b', f'@{PREVIEW_LABEL}', catalog['metadata']['description'])
     entry, = catalog['plugins']
     entry['name'] = PREVIEW_NAME
     if isinstance(entry['source'], dict):
@@ -155,6 +158,8 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
         interface['displayName'] = PREVIEW_LABEL
         interface['shortDescription'] = 'Connect to Firmory preview'
         interface['longDescription'] = 'Try Firmory in its preview workspace: turn what worked in a chat into a skill, use your team\'s skills and open-source skills, and share a skill when you are ready.'
+        interface['defaultPrompt'] = [re.sub(r'@[Ff]irmory\b', f'@{PREVIEW_LABEL}', prompt)
+                                     for prompt in interface['defaultPrompt']]
         server_name = PREVIEW_SERVER
         plugin_path = f'plugins/{PREVIEW_NAME}'
 

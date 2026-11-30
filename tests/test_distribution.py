@@ -1,5 +1,6 @@
 """Verify the archive shape required by single-plugin ZIP importers."""
 import contextlib
+import importlib.util
 import io
 import json
 import re
@@ -8,7 +9,11 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from scripts.build_distribution import build
+BUILDER = Path(__file__).resolve().parents[1] / 'scripts/build_distribution.py'
+SPEC = importlib.util.spec_from_file_location('build_distribution', BUILDER)
+build_distribution = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(build_distribution)
+build = build_distribution.build
 
 
 class DistributionTests(unittest.TestCase):
@@ -35,6 +40,8 @@ class DistributionTests(unittest.TestCase):
                             if '.claude-plugin/' not in name:
                                 self.assertEqual(manifest['extensions']['com.openai']['interface']['displayName'],
                                                  'Firmory Preview')
+                                prompts = manifest['extensions']['com.openai']['interface']['defaultPrompt']
+                                self.assertFalse(any('@firmory' in prompt for prompt in prompts), prompts)
                         if name.endswith('marketplace.json'):
                             catalog = json.loads(archive.read(name))
                             self.assertEqual(catalog['name'], 'firmory-preview-plugins')
