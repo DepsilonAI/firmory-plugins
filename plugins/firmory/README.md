@@ -1,18 +1,26 @@
 # Firmory
 
-Build on shared digital assets
+Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.
 
-Use Firmory in Codex or Claude Code to find the projects you can access, check which version of a brief informed a report, or follow a specification to documents that cite it. Ask your question directly. If sign-in is needed, authorize your team in the browser and continue the task. A separate setup question is not required. Ask to change teams when you need a different team's authorization; project changes within the authorized team do not require sign-in.
+- **Save it in one line** — @firmory save this. Steps, tools, files and memory stay together.
+- **Install once, use every skill** — Connect Firmory one time. Every skill is ready in every agent.
+- **Always the latest version** — When a skill gets better, everyone runs the new one.
+- **For your team, or for everyone** — Keep it inside your team, or open-source it.
 
-The plugin connects to its configured `firmory_cloud` service over HTTPS. The host sends tool arguments such as search terms, file identifiers, and versions to Firmory. The service returns records available to the signed-in team. The lookup workflow uses read operations. Follow-up questions stay in the current client conversation.
+Ask for a skill and your agent finds it among your team's skills and open-source skills, then runs it with its steps, tools, files and memory, read from Firmory at that moment. Open a Firmory link someone sent you, see what is shared with you, or use an open-source skill by its address. Open-source skills can also be downloaded for other AI tools when you ask; your team's private skills stay inside Firmory and work in every agent connected to it. Your team's projects, files and their versions are one question away too.
+
+Ask directly. If sign-in is needed, authorize your team in the browser and the task continues; no separate setup question is required. Ask to change teams when you need another team.
+
+The plugin connects to its configured `firmory_cloud` service over HTTPS. The host sends tool arguments, such as a search term, a skill or file identifier, or the content you ask to save, to Firmory. The service returns what the signed-in team may see. Firmory saves only when you ask, shows what it saved and who can see it, and lets you undo it. Running a skill records the run, so your team can see what gets reused. Follow-up questions stay in the current client conversation.
 
 [Product](https://firmory.ai/) · [Support](https://firmory.ai/#faq) · [Privacy](https://firmory.ai/privacy) · [Terms](https://firmory.ai/terms)
 
 ## Start a conversation
 
+- @firmory save this as a skill
+- Find a skill for writing release notes and use it
+- Show me the skills shared with me
 - Show me the projects and files available in my workspace
-- Find the project brief and summarize its goals and key decisions
-- Open "Welcome.pdf" and summarize its key points
 
 [Illustrated installation guide](https://firmory.ai/download).
 

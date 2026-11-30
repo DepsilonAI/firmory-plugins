@@ -1,7 +1,7 @@
 {
   "name": "firmory",
   "version": "1.1.4",
-  "description": "Build on shared digital assets",
+  "description": "Save what worked as a skill and use every skill with @firmory",
   "author": {
     "name": "Firmory",
     "url": "https://firmory.ai",
@@ -10,10 +10,13 @@
   "homepage": "https://firmory.ai",
   "keywords": [
     "firmory",
-    "team-workspace",
-    "files",
-    "versions",
-    "sources"
+    "skills",
+    "agent-skills",
+    "team-skills",
+    "open-source",
+    "shared-skills",
+    "memory",
+    "files"
   ],
   "displayName": "Firmory",
   "repository": "https://github.com/DepsilonAI/firmory-plugins"

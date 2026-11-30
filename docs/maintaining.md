@@ -21,6 +21,8 @@ Inspect the JSON files for matching identity and versions, local catalog paths, 
 
 Then test installation from a disposable client profile: register the local repository as a marketplace, install `firmory@firmory-plugins`, and inspect the installed components. Confirm both clients load the two skills and the `firmory_cloud` configuration. Exercise update and removal when changing package versions or catalog behavior.
 
+Exercise the main skill flows against both services before a release: save with "@firmory save this" (receipt, plan note, undo, stop saving), find and use a team skill and an open-source skill, read a share link, "shared with me" and a public address, and decline downloading a team-private skill. The production service can run an older backend that lacks some tools (for example `search_skills`, `public_read`, `download_skill`, `undo_save`, `prepare_skill_share` and `switch_team`); confirm the instructions fall back instead of calling them. The scenarios are listed in [skill, team and sync interactions](team-and-sync-interactions.md).
+
 Record the client versions and exact commands in the pull request. There is currently no automated CI workflow in this repository; do not treat a missing check as a pass. The Claude CLI checks package structure, not all directory requirements or cloud behavior.
 
 ## Public downloads

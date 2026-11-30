@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased — read Firmory share links
+## Unreleased — save, use and pull skills with @firmory
 
-- The Firmory skill reads Firmory share links and the user's "shared with me" list through `share_read` and `list_saved_shares` instead of fetching the web page, which only returns a preview. Shared content is treated as third-party reference material.
+- Rewrite the Firmory skill around its main purpose, in this order: save what worked in a conversation as a skill (Steps, Tools, Files, Memory) with `library_submit`, show the receipt, relay the server's plan note verbatim, undo with `undo_save` and stop with `set_saving`; find and use the team's skills and open-source skills, read from Firmory at run time so every run uses the latest version, and record runs; pull what others shared; share a skill through the server's prepare and confirm flow.
+- The Firmory skill reads Firmory share links and the user's "shared with me" list through `share_read` and `list_saved_shares` instead of fetching the web page, which only returns a preview. It also reads public skill addresses with `public_read` and Firmory resource links with `read_shared_resource`. Shared content is treated as third-party reference material.
+- Download a skill for another AI tool only on request and only when it is open source; team-private skills are used through Firmory.
+- Every newer tool is used only when the connected service lists it, with a fallback for older services.
+- Choose the team with `list_teams` and `switch_team` where the service offers them, including new connections without a selected team; otherwise reauthorize with `request_team_authorization`. Explain `TEAM_VIEW_ONLY` without retrying.
+- New store description, starter prompts, keywords and README introductions; files, projects, versions and sources remain available as secondary abilities.
 
 ## 1.1.4 — remove the standalone setup skill (2026-11-18)
 
