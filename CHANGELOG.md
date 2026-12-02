@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5 — save reusable Skills to the workspace library (2026-12-03)
+
+- Asking to save a Skill now uses the workspace Skill library and confirms the saved item or receipt. Asking to store the package as a project file uses file sync.
+
 ## 1.1.4 — remove the standalone setup skill (2026-11-18)
 
 - Remove the visible setup skill from every package, not just its automatic onboarding entry.
