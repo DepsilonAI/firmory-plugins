@@ -1,5 +1,7 @@
 # Firmory for Claude Code
 
+Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.
+
 [Illustrated installation guide](https://firmory.ai/download#claude-code) · [Releases](https://github.com/DepsilonAI/firmory-plugins/releases)
 
 1. Install Claude Code with plugin support and sign in to your account.
@@ -17,12 +19,13 @@ claude plugin install firmory@firmory-plugins
 claude mcp login plugin:firmory:firmory_cloud
 ```
 
-5. In the browser, sign in to Firmory, select your team and allow access. Ask "Show me the projects and files available in my workspace". Firmory verifies the team while answering; no separate setup question is needed.
+5. In the browser, sign in to Firmory, select your team and allow access. Ask "Show me the skills shared with me". Firmory verifies the team while answering; no separate setup question is needed.
 6. Ask a first question.
 
+- @firmory save this as a skill (at the end of a chat that went well)
+- Find a skill for writing release notes and use it
+- Show me the skills shared with me
 - Show me the projects and files available in my workspace
-- Find the project brief and summarize its goals and key decisions
-- Open "Welcome.pdf" and summarize its key points
 
 ## Install the production plugin from GitHub instead
 
@@ -33,7 +36,7 @@ claude plugin marketplace add DepsilonAI/firmory-plugins
 claude plugin install firmory@firmory-plugins
 ```
 
-This ZIP connects to https://firmory.ai/mcp using browser sign-in. It can read the files your team permits and save changes when you ask. [Privacy](https://firmory.ai/privacy) · [Terms](https://firmory.ai/terms).
+This ZIP connects to https://firmory.ai/mcp using browser sign-in. It saves skills and files only when you ask, runs your team's skills and open-source skills, and reads what your team permits. [Privacy](https://firmory.ai/privacy) · [Terms](https://firmory.ai/terms).
 
 ## Sync reminders
 
