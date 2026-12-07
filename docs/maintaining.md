@@ -23,17 +23,17 @@ Then test installation from a disposable client profile: register the local repo
 
 Exercise the main skill flows against both services before a release: save with "@firmory save this" (receipt, plan note, undo, stop saving), find and use a team skill and an open-source skill, read a share link, "shared with me" and a public address, and decline downloading a team-private skill. The production service can run an older backend that lacks some tools (for example `search_skills`, `public_read`, `download_skill`, `undo_save`, `prepare_skill_share` and `switch_team`); confirm the instructions fall back instead of calling them. The scenarios are listed in [skill, team and sync interactions](team-and-sync-interactions.md).
 
-Record the client versions and exact commands in the pull request. There is currently no automated CI workflow in this repository; do not treat a missing check as a pass. The Claude CLI checks package structure, not all directory requirements or cloud behavior.
+Record the client versions and exact commands in the pull request. The GitHub release workflow runs the Python tests. Run Claude CLI validation separately to check package structure.
 
 ## Public downloads
 
-Build the client ZIPs without private review metadata.
+The GitHub release workflow publishes the two client ZIPs and their checksum file from the version on `main`. To reproduce those installers locally, run:
 
 ```sh
 python3 scripts/build_distribution.py --env production --release-version 1.2.0 --public-only
 ```
 
-Upload only the Codex ZIP, Claude Code ZIP, and their checksums to the public GitHub Release. The OpenAI review archive is a separate portal submission and is not a public installer.
+The public GitHub Release contains the Codex ZIP, Claude Code ZIP, and their checksums. The OpenAI review archive is a separate portal submission and is not a public installer.
 
 ## Build and promote
 
