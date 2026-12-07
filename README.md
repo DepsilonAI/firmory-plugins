@@ -2,21 +2,26 @@
 
 # Firmory
 
-**Build on shared digital assets**
+**Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.**
 
-Connect Codex or Claude Code to your Firmory workspace. Find a project, pick a file, and trace the versions recorded as its sources.
+- **Save it in one line** — @firmory save this. Steps, tools, files and memory stay together.
+- **Install once, use every skill** — Connect Firmory one time. Every skill is ready in every agent.
+- **Always the latest version** — When a skill gets better, everyone runs the new one.
+- **For your team, or for everyone** — Keep it inside your team, or open-source it.
+
+Firmory works in Codex, ChatGPT and Claude Code. Skills don't need to be installed into each agent one by one: connect Firmory once and every skill your team saved, and every open-source skill, is ready to use, always in its latest version, with its files and memory. Open a Firmory link someone sent you or see what is shared with you. Open-source skills can also be downloaded for other AI tools; your team's private skills are used through Firmory.
 
 English · [繁體中文](README.zh-TW.md)
 
 [Website](https://firmory.ai/) · [Installation guide](docs/installation.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/DepsilonAI/firmory-plugins/issues/new/choose)
 
-**Version 1.1.5** · [MCP endpoint](https://firmory.ai/mcp). This package is distributed from Firmory’s own marketplace.
+**Version 1.2.0** · [MCP endpoint](https://firmory.ai/mcp). This package is distributed from Firmory’s own marketplace.
 
-## ZIP downloads
+## Get Firmory
 
-[Codex ZIP](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.1.5/firmory-1.1.5-codex.zip) · [Open Firmory in Codex](https://chatgpt.com/plugins/plugin_asdk_app_6ae80f414a488191a582e24283b42d9b) · [Claude Code ZIP](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.1.5/firmory-1.1.5-claude-code.zip) · [Illustrated installation guide](https://firmory.ai/download#plugins)
+[Download for Codex](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.2.0/firmory-1.2.0-codex.zip) · [Open Firmory in Codex or ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae80f414a488191a582e24283b42d9b) · [Download for Claude Code](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.2.0/firmory-1.2.0-claude-code.zip) · [Illustrated installation guide](https://firmory.ai/download#plugins)
 
-Drag the Codex ZIP into **Customize → Plugins** without extracting it, or use the GitHub install commands below for Codex CLI. Extract the Claude Code ZIP and follow its README.
+Drag the Codex download (a ZIP file) into **Customize → Plugins** without extracting it, or use the GitHub install commands below for Codex CLI. Extract the Claude Code download and follow its README.
 
 ## Codex
 
@@ -26,7 +31,7 @@ codex plugin add firmory@firmory-plugins
 codex -c 'mcp_servers.firmory_cloud.url="https://firmory.ai/mcp"' mcp login firmory_cloud --scopes user:org:read --oauth-client-registration cimd
 ```
 
-Complete sign-in in the browser, then ask "Show me the projects and files available in my workspace". Firmory verifies the team while answering; no separate setup question is required. To install from the app, see the [installation guide](docs/installation.md).
+Complete sign-in in the browser, then ask "Show me the skills shared with me". Firmory verifies the team while answering; no separate setup question is required. To install from the app, see the [installation guide](docs/installation.md).
 
 ## Claude Code
 
@@ -35,19 +40,22 @@ claude plugin marketplace add DepsilonAI/firmory-plugins
 claude plugin install firmory@firmory-plugins
 ```
 
-Start a new session. Use `/mcp` to authenticate the Firmory cloud connection, then ask "Show me the projects and files available in my workspace". Access requires a Firmory account with team access. No local Firmory CLI is needed.
+Start a new session. Use `/mcp` to authenticate the Firmory cloud connection, then ask "Show me the skills shared with me". Access requires a Firmory account with team access. No local Firmory CLI is needed.
 
 ## Start a conversation
 
+- @firmory save this as a skill
+- Find a skill for writing release notes and use it
+- Show me the skills shared with me
 - Show me the projects and files available in my workspace
-- Find the project brief and summarize its goals and key decisions
-- Open "Welcome.pdf" and summarize its key points
 
-Firmory returns records visible to your team. You can follow up about a file or version in the same Codex or Claude Code conversation.
+Firmory returns what your team may see. You can follow up about a skill, a file or a version in the same Codex or Claude Code conversation.
+
+For how the agent saves, uses and shares skills, including files from your team's Resources, see the [Firmory skills guide](plugins/firmory/skills/firmory/references/production-library.md).
 
 ## Data and access
 
-The host sends the arguments needed for each tool call to Firmory, such as a search term or file and version identifiers. Firmory controls which tools and records the account can access. The lookup workflow does not submit changes to answer questions. Never paste credentials into a chat or issue. See the [plugin description](plugins/firmory/README.md), [privacy policy](https://firmory.ai/privacy), and [terms](https://firmory.ai/terms).
+The host sends the arguments needed for each tool call to Firmory, such as a search term, a skill or file identifier, or the content you ask to save. Firmory controls which tools and records the account can access. Firmory saves only when you ask, shows what it saved and who can see it, and lets you undo it. Running a skill records the run, so your team can see what gets reused. Never paste credentials into a chat or issue. See the [plugin description](plugins/firmory/README.md), [privacy policy](https://firmory.ai/privacy), and [terms](https://firmory.ai/terms).
 
 ## Repository layout
 
@@ -60,7 +68,7 @@ plugins/firmory/
   .claude-plugin/plugin.json           Claude manifest
   .claude-plugin/icon.png              Claude directory icon
   .mcp.json                           Claude remote MCP configuration
-  skills/                             Firmory and sync workflows; internal connection reference
+  skills/                             Agent instructions: save, use and pull skills, files, sync; connection reference
   assets/                             Shared brand assets
 ```
 

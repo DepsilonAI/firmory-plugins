@@ -1,0 +1,56 @@
+name: Publish Firmory plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/firmory/plugin.json
+      - plugins/firmory/.claude-plugin/plugin.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: firmory-plugin-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test and build the production installers
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("plugins/firmory/plugin.json"))["version"])')
+          python3 -m unittest discover -s tests -v
+          python3 scripts/build_distribution.py --env production --release-version "$version" --public-only
+          (cd dist && sha256sum "firmory-$version-codex.zip" "firmory-$version-claude-code.zip" > SHA256SUMS.txt)
+          echo "PLUGIN_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$PLUGIN_VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+          tag_refs=$(git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}")
+          if [[ -n "$tag_refs" && "$(tail -n 1 <<< "$tag_refs" | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "The existing $tag tag points to a different commit." >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            "dist/firmory-$PLUGIN_VERSION-codex.zip" \
+            "dist/firmory-$PLUGIN_VERSION-claude-code.zip" \
+            dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "Firmory $PLUGIN_VERSION" --generate-notes --latest

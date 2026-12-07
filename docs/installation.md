@@ -17,7 +17,7 @@ Use a client with plugin marketplace support and working GitHub access. Package 
 1. Open Plugins and choose **Add plugin marketplace**.
 2. Enter `DepsilonAI/firmory-plugins` as the repository source, using `main` as the Git ref if requested. Leave sparse paths blank.
 3. Open the Firmory marketplace and install **Firmory**.
-4. Choose the plugin’s connection action to authorize the production service in your browser, then ask "Show me the projects and files available in my workspace". If the hosted app does not offer sign-in, check its connection settings; a separate CLI login does not reconnect a hosted app.
+4. Choose the plugin’s connection action to authorize the production service in your browser, then ask "Show me the skills shared with me". If the hosted app does not offer sign-in, check its connection settings; a separate CLI login does not reconnect a hosted app.
 
 UI labels can vary by client version. If the marketplace action is unavailable, use the terminal commands in the [README](../README.md#codex). Adding the marketplace and installing its plugin are separate steps. Installation is not confirmation that the cloud service is connected.
 
@@ -30,7 +30,7 @@ claude plugin list
 claude plugin details firmory
 ```
 
-Expect the package `firmory@firmory-plugins` and the `firmory` and `sync` skills. In a new session, use `/mcp` to select the plugin’s Firmory cloud server and authenticate, then ask your project or file question directly. Choose the plugin connection if a local Firmory server is also installed. From the terminal, `claude mcp list` shows this connection as `plugin:firmory:firmory_cloud`; `claude mcp login plugin:firmory:firmory_cloud` starts its OAuth flow.
+Expect the package `firmory@firmory-plugins` and the `firmory` and `sync` skills. In a new session, use `/mcp` to select the plugin’s Firmory cloud server and authenticate, then ask directly, for example "@firmory save this as a skill" or "Find a skill for writing release notes and use it". Choose the plugin connection if a local Firmory server is also installed. From the terminal, `claude mcp list` shows this connection as `plugin:firmory:firmory_cloud`; `claude mcp login plugin:firmory:firmory_cloud` starts its OAuth flow.
 
 ## Verify the installation
 
@@ -84,10 +84,12 @@ Start a new chat or session afterward. Removing the client plugin is separate fr
 | 401 or sign-in required | Authenticate the plugin connection with the intended account, then continue the original question. |
 | Client cannot register with the authorization server | Use a client with OAuth client ID metadata document (CIMD) support. The issuer advertises CIMD, not dynamic client registration. |
 | The URL is the old `api.firmory.ai` address or returns 404 | Update the marketplace and installed plugin, then check that `firmory_cloud` uses the production URL above. |
-| How do I follow up about a file? | Continue in the same Codex or Claude Code chat and refer to the file and version. |
+| How do I follow up about a skill or file? | Continue in the same Codex or Claude Code chat and refer to the skill, file or version. |
+| A skill tool such as undo, public skills or download is unavailable | The connected Firmory service may not offer it yet. Refresh the connection's tools once; the plugin then falls back, for example to undoing or sharing from the skill's page in Firmory. |
+| "This workspace is on Free now" when saving | The workspace went back to Free, where only the person who started it can make changes. Everyone can still read and use its skills. |
 | A newer package does not appear | Refresh the marketplace, update the plugin, then start a new session. |
-| A connection shows the wrong team | Ask to change teams; authorize the intended team and verify the returned team. If the host cannot open authorization, use its connection settings. |
-| Team authorization tool is missing or an obsolete team tool fails | Refresh the existing connection's tools through a supported client control. Package version and hosted MCP tool publication can update separately; do not repeatedly log in or call the obsolete tool. |
+| A connection shows the wrong team, or no team | Ask to change teams. Depending on the service, the agent selects the team in chat or opens authorization for the intended team, then verifies the returned team. If the host cannot open authorization, use its connection settings. |
+| Team selection or authorization tool is missing or fails | Refresh the existing connection's tools through a supported client control. Package version and hosted MCP tool publication can update separately; do not repeatedly log in. |
 
 For another package problem, [open an issue](https://github.com/DepsilonAI/firmory-plugins/issues/new/choose) with your client version, plugin version, installation command, and a redacted error. Do not include private workspace content or credentials.
 

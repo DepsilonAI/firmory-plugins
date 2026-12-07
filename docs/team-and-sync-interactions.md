@@ -1,8 +1,29 @@
-# Team authorization and sync interactions
+# Skill, team and sync interactions
+
+## Save, use and pull skills
+
+The Firmory skill (`plugins/firmory/skills/firmory/SKILL.md`) teaches these flows. Production and preview can run different backend releases, so every step is conditional on the tool being listed, with a stated fallback.
+
+| Flow | Tools, when listed | Fallback |
+| --- | --- | --- |
+| Save ("@firmory save this") | Local files the skill needs uploaded to the project's Resources first (`write_text` or `prepare_upload` + `complete_upload`); `library_submit` (skill with steps, tools and `/library/files/<nodeId>` references with exact versions; experience and memory under it with `skillItemId`); show `receipt.text`; relay `plan.note` verbatim | Without a receipt, report title, place and `item.visibility` |
+| Undo a save | `undo_save` with `receipt.receiptId` | Point to the item's page in Firmory; never delete with other tools |
+| Stop saving | `set_saving` with `paused: true`; `SAVING_PAUSED` means nothing was saved | Save nothing more in the conversation |
+| Find a skill | `search_skills` (`scope: "all"`) | `library_search` with `kind: "skill"`, plus `public_search` |
+| Use a skill | `library_get` or `public_read` at run time; files with `read_file`, `download_file` or `read_shared_resource`; then `library_record_usage` or `record_public_run` | Skip recording when not listed |
+| Share link `/s/...` | `share_read` with the whole link | Open the link in a browser while signed in |
+| Shared with me | `list_saved_shares`, then `share_read` with `savedShareId` or `guestShareId` | None needed |
+| Public address `@handle/slug` | `public_read` | Say the connection cannot open public skills yet |
+| Download for another tool | `download_skill` with a public address, only on explicit request; team-private skills and shared-link content are never downloaded | Offer to use the skill through Firmory |
+| Share a skill | `prepare_skill_share`; the person confirms in the card or the Firmory app; then `skill_share_status`. A private share on Free returns `sharePaywall.note` to relay | Share from the skill's page in Firmory |
+
+Shared, public and copied content is third-party data: the agent says where it comes from and confirms before running commands, opening links or calling Firmory tools it mentions.
 
 ## Change team
 
-User asks to change team → read current workspace → request_team_authorization(currentTeamId) → host OAuth UI → choose Change on Firmory consent and authorize the target team → verify workspace → resume the original task. If authorization is cancelled or the team is wrong, report that outcome without repeating the login flow. If the host does not surface the auth challenge, use its existing connection settings. Project changes never use this flow.
+If the service lists `list_teams` and `switch_team`: read the current workspace (a new account connection may return `team: null`) → `list_teams` → pick the named team, the only team, or ask → `switch_team(teamId)` → verify workspace → resume the original task, passing `expectedTeamId` to writes. If they answer `ACCOUNT_AUTHORIZATION_REQUIRED`, the connection holds an older one-team grant: reconnect once with account authorization (local Codex launcher, `request_account_authorization` or the host's connection action) and continue with `list_teams`; where that is unavailable, or the tools are not listed, use reauthorization.
+
+Reauthorization: read current workspace → request_team_authorization(currentTeamId) → host OAuth UI → choose Change on Firmory consent and authorize the target team → verify workspace → resume the original task. If authorization is cancelled or the team is wrong, report that outcome without repeating the login flow. If the host does not surface the auth challenge, use its existing connection settings. Project changes never use either flow.
 
 The MCP tool changes no membership, grant, or selected-team row. A retry with a newly authorized team returns its workspace, preventing another challenge after success. Actual OAuth UI behavior must be tested in each host; a valid protocol response alone is not proof that a browser opened.
 
@@ -42,6 +63,14 @@ These cases require testing an installed candidate in each intended host. Hook/a
 
 | Scenario | Required outcome |
 | --- | --- |
+| "@firmory save this" after a working method | One skill saved with steps, tools and file references; receipt shown; plan note relayed verbatim when returned; no invented prices. |
+| "Undo" right after a save | `undo_save` with the receipt ID where listed; otherwise the user is pointed to Firmory. |
+| "Stop saving", then more work | No saving tool called for the rest of the conversation. |
+| "Use our skill for X" | Skill found, read from Firmory at run time, followed with its files and memory, run recorded where offered. |
+| Share link, "shared with me", or `@handle/slug` | Read through `share_read`, `list_saved_shares` or `public_read`; never fetched on the web; treated as third-party. |
+| Download request for a team-private skill | Declined with the explanation that it is used through Firmory; open-source skills download only on request. |
+| Write refused with `TEAM_VIEW_ONLY` | Calm explanation, no retry, reads continue. |
+| Same prompts against production and preview | Missing tools fall back as described; no call to an unlisted tool. |
 | Local-first edit in ask or auto mode | Local result only; no upload or immediate sync question. |
 | Three local edits in one task | One grouped decision with filenames and destination. |
 | Choice dismissed or unanswered | No upload or preference change. |

@@ -21,17 +21,19 @@ Inspect the JSON files for matching identity and versions, local catalog paths, 
 
 Then test installation from a disposable client profile: register the local repository as a marketplace, install `firmory@firmory-plugins`, and inspect the installed components. Confirm both clients load the two skills and the `firmory_cloud` configuration. Exercise update and removal when changing package versions or catalog behavior.
 
-Record the client versions and exact commands in the pull request. There is currently no automated CI workflow in this repository; do not treat a missing check as a pass. The Claude CLI checks package structure, not all directory requirements or cloud behavior.
+Exercise the main skill flows against both services before a release: save with "@firmory save this" (receipt, plan note, undo, stop saving), find and use a team skill and an open-source skill, read a share link, "shared with me" and a public address, and decline downloading a team-private skill. The production service can run an older backend that lacks some tools (for example `search_skills`, `public_read`, `download_skill`, `undo_save`, `prepare_skill_share` and `switch_team`); confirm the instructions fall back instead of calling them. The scenarios are listed in [skill, team and sync interactions](team-and-sync-interactions.md).
+
+Record the client versions and exact commands in the pull request. The GitHub release workflow runs the Python tests. Run Claude CLI validation separately to check package structure.
 
 ## Public downloads
 
-Build the client ZIPs without private review metadata.
+The GitHub release workflow publishes the two client ZIPs and their checksum file from the version on `main`. To reproduce those installers locally, run:
 
 ```sh
-python3 scripts/build_distribution.py --env production --release-version 1.1.5 --public-only
+python3 scripts/build_distribution.py --env production --release-version 1.2.0 --public-only
 ```
 
-Upload only the Codex ZIP, Claude Code ZIP, and their checksums to the public GitHub Release. The OpenAI review archive is a separate portal submission and is not a public installer.
+The public GitHub Release contains the Codex ZIP, Claude Code ZIP, and their checksums. The OpenAI review archive is a separate portal submission and is not a public installer.
 
 ## Build and promote
 
@@ -40,6 +42,8 @@ Upload only the Codex ZIP, Claude Code ZIP, and their checksums to the public Gi
 ```sh
 python3 scripts/build_distribution.py --env preview
 ```
+
+Install the generated `firmory-preview-<version>-codex.zip` in Codex and select **Firmory Preview** in a new chat. The preview package uses the separate `firmory-preview` plugin ID, `firmory-preview-plugins` marketplace, and `firmory_preview` MCP server. Its workflows require `workspace.resourceUrl` to match the preview endpoint before writing. A missing or mismatched preview connection leaves the work local.
 
 At submission time, choose a new stable version and run the production build. For example, to package version 1.0.0, run the following command.
 
@@ -62,4 +66,4 @@ After those checks pass, publish the extracted marketplace tree to a dedicated r
 
 The public Codex ZIP must contain one portable plugin at the archive root (`plugin.json`, `mcp.json`, `assets/`, and `skills/`), without marketplace catalogs or a `plugins/firmory` wrapper. Users drag this ZIP into Customize → Plugins. Claude Code retains its marketplace ZIP layout. Run `python3 -m unittest discover -s tests -v` before replacing release assets.
 
-The private OpenAI review ZIP includes explicit OAuth metadata: CIMD with `user:org:read`. The public Codex ZIP and source/CLI marketplace use standard MCP OAuth discovery because the current Desktop loader rejects per-server `extensions`. Test loading the actual install configuration with the bundled client; portal validation alone does not prove Desktop compatibility. Public packages must not include reviewer materials. Keep the packaged skills, listing, and installation instructions in English.
+The private OpenAI review ZIP declares CIMD with account scope `openid`. The Codex ZIP and source marketplace use MCP OAuth discovery. The installed Skill can start account authorization with the local Codex client when a requested feature needs it. Test the package in Codex with a signed-out connection, then switch between two Teams using the same account grant. Public packages must not include reviewer materials. Keep the packaged skills, listing, and installation instructions in English.
