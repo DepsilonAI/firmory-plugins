@@ -39,11 +39,6 @@ def package_file(path, env):
     data = path.read_bytes()
     if env != 'preview':
         return data
-    if path == PLUGIN / 'hooks/sync_reminder.py':
-        return data.replace(
-            b'Firmory: after actual local deliverable changes, follow the Firmory sync skill',
-            b'Firmory Preview: after local edits, follow the firmory-preview-sync skill',
-        )
     if path == PLUGIN / 'skills/firmory/scripts/codex_oauth.py':
         return data.replace(b'firmory_cloud', PREVIEW_SERVER.encode()).replace(
             ENDPOINTS['production'].encode(), ENDPOINTS['preview'].encode(),
@@ -180,8 +175,7 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
     if (PLUGIN / 'LICENSE').is_file():
         common['LICENSE'] = (PLUGIN / 'LICENSE').read_bytes()
     common['plugin.json'] = json_bytes(portable)
-    local_hooks = {name: package_file(PLUGIN / name, env) for name in ('hooks/hooks.json', 'hooks/sync_reminder.py')}
-    runtime = {**common, **local_hooks, 'mcp.json': json_bytes(configs['mcp.json']),
+    runtime = {**common, 'mcp.json': json_bytes(configs['mcp.json']),
                '.mcp.json': json_bytes(configs['.mcp.json']),
                '.claude-plugin/plugin.json': json_bytes(claude),
                '.claude-plugin/icon.png': (PLUGIN / '.claude-plugin/icon.png').read_bytes()}
@@ -189,7 +183,7 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
     marketplace.update({k: package_catalog(k, env, plugin_path) for k in CATALOGS})
     marketplace['README.md'] = common['README.md']
     # ZIP uploaders accept one plugin root, not a nested marketplace catalog.
-    distributions = {'codex': {**common, **local_hooks, 'mcp.json': runtime['mcp.json'],
+    distributions = {'codex': {**common, 'mcp.json': runtime['mcp.json'],
                                'README.md': package_file(ROOT / 'docs/install-codex.md', env)}}
     for client, catalog in [('claude-code', CATALOGS[1])]:
         files = {k: v for k, v in marketplace.items() if k not in CATALOGS or k == catalog}

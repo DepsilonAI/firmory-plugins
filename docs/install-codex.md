@@ -10,7 +10,7 @@ Turn what worked in a chat into a skill. Keep it for your team, or open-source i
 4. In the browser, sign in to your Firmory account and allow access. Return to Codex to select a team. You can say "Switch to the Design team" or "Switch my Firmory account" to use another authorized team or account.
 5. Ask a first question.
 
-- @firmory save this as a skill (at the end of a chat that went well)
+- Save this as a skill (at the end of a chat that went well)
 - Find a skill for writing release notes and use it
 - Show me the skills shared with me
 - Show me the projects and files available in my workspace
@@ -32,4 +32,4 @@ At the end of a chat that went well, say "@firmory save this". Firmory saves the
 
 ## Sync reminders
 
-Local installers include a file-edit hook. Enable and trust the hook when your client asks; Python 3 must be available. At task completion, Firmory offers Sync now, Remind me next time, or Sync settings using available host choices. "Edit locally first" skips the sync question and upload. Settings support asking after changes, explicitly authorized automatic sync of linked files, or manual sync only, scoped to the current user/team/project/local workspace. Local clients can remember the mode when requested; web clients without persistent preferences keep it in the current conversation. Automatic mode handles future observed edits, not background syncing, and never silently overwrites conflicts. Hooks cannot watch arbitrary shell commands or external editors; web plugins cannot watch local files.
+After a task in which the agent edited local files, Firmory offers Sync now, Remind me next time, or Sync settings using available host choices. "Edit locally first" skips the sync question and upload. Settings support asking after changes, explicitly authorized automatic sync of linked files, or manual sync only, scoped to the current user/team/project/local workspace. Local clients can remember the mode when requested; web clients without persistent preferences keep it in the current conversation. Automatic mode applies to future changes the agent observes during a task. If a linked file has a version conflict, Firmory asks how to proceed.

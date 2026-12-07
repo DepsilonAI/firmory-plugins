@@ -30,7 +30,7 @@ claude plugin list
 claude plugin details firmory
 ```
 
-Expect the package `firmory@firmory-plugins` and the `firmory` and `sync` skills. In a new session, use `/mcp` to select the plugin’s Firmory cloud server and authenticate, then ask directly, for example "@firmory save this as a skill" or "Find a skill for writing release notes and use it". Choose the plugin connection if a local Firmory server is also installed. From the terminal, `claude mcp list` shows this connection as `plugin:firmory:firmory_cloud`; `claude mcp login plugin:firmory:firmory_cloud` starts its OAuth flow.
+Expect the package `firmory@firmory-plugins` and the `firmory` and `sync` skills. In a new session, use `/mcp` to select the plugin’s Firmory cloud server and authenticate, then ask directly, for example "Save this as a skill" or "Find a skill for writing release notes and use it". Choose the plugin connection if a local Firmory server is also installed. From the terminal, `claude mcp list` shows this connection as `plugin:firmory:firmory_cloud`; `claude mcp login plugin:firmory:firmory_cloud` starts its OAuth flow.
 
 ## Verify the installation
 

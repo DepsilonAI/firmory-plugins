@@ -22,7 +22,7 @@ claude mcp login plugin:firmory:firmory_cloud
 5. In the browser, sign in to Firmory, select your team and allow access. Ask "Show me the skills shared with me". Firmory verifies the team while answering; no separate setup question is needed.
 6. Ask a first question.
 
-- @firmory save this as a skill (at the end of a chat that went well)
+- Save this as a skill (at the end of a chat that went well)
 - Find a skill for writing release notes and use it
 - Show me the skills shared with me
 - Show me the projects and files available in my workspace
@@ -40,4 +40,4 @@ This ZIP connects to https://firmory.ai/mcp using browser sign-in. It saves skil
 
 ## Sync reminders
 
-Local installers include a file-edit hook. Enable and trust the hook when your client asks; Python 3 must be available. At task completion, Firmory offers Sync now, Remind me next time, or Sync settings using available host choices. "Edit locally first" skips the sync question and upload. Settings support asking after changes, explicitly authorized automatic sync of linked files, or manual sync only, scoped to the current user/team/project/local workspace. Local clients can remember the mode when requested; web clients without persistent preferences keep it in the current conversation. Automatic mode handles future observed edits, not background syncing, and never silently overwrites conflicts. Hooks cannot watch arbitrary shell commands or external editors; web plugins cannot watch local files.
+After a task in which the agent edited local files, Firmory offers Sync now, Remind me next time, or Sync settings using available host choices. "Edit locally first" skips the sync question and upload. Settings support asking after changes, explicitly authorized automatic sync of linked files, or manual sync only, scoped to the current user/team/project/local workspace. Local clients can remember the mode when requested; web clients without persistent preferences keep it in the current conversation. Automatic mode applies to future changes the agent observes during a task. If a linked file has a version conflict, Firmory asks how to proceed.

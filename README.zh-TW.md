@@ -44,7 +44,7 @@ claude plugin install firmory@firmory-plugins
 
 ## 開始對話
 
-- @firmory 把這個存成 skill
+- 把這個存成 skill
 - 找一個寫發布說明的 skill 來用
 - 顯示分享給我的 skill
 - 顯示我的工作空間中可用的專案和檔案

@@ -9,7 +9,7 @@ description: Manage local changes with contextual sync choices, scoped reminder 
 
 When the user asks to save a skill to Firmory, follow the skill-saving instruction in `../firmory/SKILL.md`. Use the file sync flow below when they explicitly ask to store the package as a file.
 
-Apply this workflow only to actual local deliverable changes during a Firmory-connected task. Group changes at task completion; do not interrupt each edit. Skip reads, failed/no-op edits, temporary/build/dependency files, preference files, and versions already accepted by Firmory. Do not search unrelated folders for changes. Hooks cannot observe external editors or arbitrary shell writes; apply the same workflow to shell changes only when the agent actually observed them.
+Apply this workflow only to local deliverable changes the agent observes during a Firmory-connected task. Group changes at task completion; do not interrupt each edit. Skip reads, failed/no-op edits, temporary/build/dependency files, preference files, and versions already accepted by Firmory. Do not search unrelated folders for changes.
 
 For a request to save the work as a skill, including “@firmory save this” and “do this, then capture it in Firmory”, follow [Save what worked as a skill](../firmory/references/production-library.md#save-what-worked-as-a-skill). The request already covers uploading the files the skill needs to the verified project's Resources and saving the skill. Use the sync choices below only for other local deliverables.
 

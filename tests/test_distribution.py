@@ -28,6 +28,7 @@ class DistributionTests(unittest.TestCase):
                 with self.subTest(archive=path.name), ZipFile(path) as archive:
                     self.assertIsNone(archive.testzip())
                     for name in archive.namelist():
+                        self.assertNotIn('hooks', Path(name).parts, name)
                         if name.endswith(('mcp.json', '.md')):
                             self.assertNotIn(b'https://firmory.ai/mcp', archive.read(name), name)
                         if name.endswith('mcp.json'):
@@ -107,9 +108,6 @@ class DistributionTests(unittest.TestCase):
                         self.assertIn(b'https://preview.firmory.ai/mcp', readme)
                         self.assertIn(b'choose **Firmory Preview**', readme)
                         self.assertNotIn(b'codex plugin marketplace add DepsilonAI/firmory-plugins', readme)
-                    for name in archive.namelist():
-                        if name.endswith('hooks/sync_reminder.py'):
-                            self.assertIn(b'follow the firmory-preview-sync skill', archive.read(name))
 
     def test_codex_zip_is_one_uploadable_plugin(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -141,8 +139,6 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn('skills/firmory/references/production-library.md', names)
                 self.assertIn('skills/firmory/scripts/codex_oauth.py', names)
                 self.assertIn('skills/sync/SKILL.md', names)
-                self.assertIn('hooks/hooks.json', names)
-                self.assertIn('hooks/sync_reminder.py', names)
                 for name in names:
                     if name.endswith(('.md', '.json')):
                         self.assertIsNone(re.search(r'[\u3400-\u4dbf\u4e00-\u9fff]', archive.read(name).decode()), name)
@@ -151,6 +147,7 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(catalog['name'], 'firmory-plugins')
                 self.assertIn('firmory-claude-code/plugins/firmory/.claude-plugin/plugin.json', archive.namelist())
                 for name in archive.namelist():
+                    self.assertNotIn('hooks', Path(name).parts, name)
                     if name.endswith(('.md', '.json')):
                         self.assertIsNone(re.search(r'[\u3400-\u4dbf\u4e00-\u9fff]', archive.read(name).decode()), name)
 
@@ -176,13 +173,16 @@ class DistributionTests(unittest.TestCase):
                 })
                 self.assertEqual(review_server['url'], 'https://firmory.ai/mcp')
                 self.assertNotIn('review', json.loads(public.read('plugin.json'))['extensions']['com.openai'])
-                self.assertIn('review', json.loads(review.read('plugin.json'))['extensions']['com.openai'])
-                self.assertNotIn('onboardingSkill', json.loads(review.read('plugin.json'))['extensions']['com.openai'])
-                self.assertFalse(any(name.startswith('hooks/') for name in review.namelist()))
+                metadata = json.loads(review.read('plugin.json'))['extensions']['com.openai']
+                self.assertIn('review', metadata)
+                self.assertNotIn('onboardingSkill', metadata)
+                self.assertLessEqual(len(metadata['interface']['shortDescription']), 30)
+                self.assertNotIn('@', metadata['interface']['defaultPrompt'][0])
                 self.assertIn('skills/sync/SKILL.md', review.namelist())
                 for archive in (public, review, marketplace):
                     self.assertFalse(any('skills/setup/' in name for name in archive.namelist()))
                     for name in archive.namelist():
+                        self.assertNotIn('hooks', Path(name).parts, name)
                         if name.endswith('.md'):
                             self.assertNotIn(b'../setup/SKILL.md', archive.read(name))
                 runtime = json.loads(marketplace.read('plugins/firmory/mcp.json'))

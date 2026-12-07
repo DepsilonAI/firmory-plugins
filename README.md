@@ -44,7 +44,7 @@ Start a new session. Use `/mcp` to authenticate the Firmory cloud connection, th
 
 ## Start a conversation
 
-- @firmory save this as a skill
+- Save this as a skill
 - Find a skill for writing release notes and use it
 - Show me the skills shared with me
 - Show me the projects and files available in my workspace

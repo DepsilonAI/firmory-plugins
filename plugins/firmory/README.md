@@ -17,7 +17,7 @@ The plugin connects to its configured `firmory_cloud` service over HTTPS. The ho
 
 ## Start a conversation
 
-- @firmory save this as a skill
+- Save this as a skill
 - Find a skill for writing release notes and use it
 - Show me the skills shared with me
 - Show me the projects and files available in my workspace

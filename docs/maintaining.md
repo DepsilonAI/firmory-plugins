@@ -4,7 +4,7 @@
 
 The store name is Firmory, the stable plugin ID is `firmory`, and the marketplace ID is `firmory-plugins`. Both catalogs reference `plugins/firmory`. Keep the portable manifest and Claude manifest version, identity, description, and repository metadata aligned.
 
-The portable `mcp.json` and Claude `.mcp.json` describe the same `firmory_cloud` HTTPS service using their respective transport formats. Shared skills and brand assets live inside the plugin folder. Local installers include an opt-in Python file-edit hook; public portal packages omit local hooks. There is no install-time dependency installation.
+The portable `mcp.json` and Claude `.mcp.json` describe the same `firmory_cloud` HTTPS service using their respective transport formats. Shared skills and brand assets live inside the plugin folder. There is no install-time dependency installation.
 
 The root README is for repository visitors. The plugin README is part of the installed package and must remain useful on its own.
 

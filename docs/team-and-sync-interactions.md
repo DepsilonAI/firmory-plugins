@@ -29,7 +29,7 @@ The MCP tool changes no membership, grant, or selected-team row. A retry with a 
 
 ## Local edits
 
-The sync skill owns the interaction. Hooks only supply context; they do not upload or authorize anything. Native host choices are preferred, with plain-text fallback. Links navigate to actual files; they never stand in for sync actions.
+The sync skill handles local file changes the agent observes during a Firmory task. Native host choices are preferred, with plain-text fallback. Links navigate to actual files; they never stand in for sync actions.
 
 User: "Add 111 to test.md, edit locally first."
 
@@ -55,11 +55,9 @@ Preferences are conversation-scoped by default. On explicit request, local clien
 
 Verify the actual workspace before saving, then the agreed destination and recorded remote base version. Use existing tools and version preconditions. Report Synced only for accepted changes, Pending review for review requests, and per-file outcomes for partial batches. Conflicts, cancellation, and unknown outcomes pause the batch; inspect before retrying and never silently create duplicates. Required host approvals remain in effect. No background upload, filesystem watcher, or synchronization database is introduced.
 
-The shared PostToolUse hook runs on supported local editing tools in trusted local Codex/Claude Code installations. It adds model context without transmitting files. It cannot observe external editor changes, arbitrary shell writes, or local files from a web-only session. Skills cover changes the agent can observe in those contexts.
-
 ## Host acceptance checks
 
-These cases require testing an installed candidate in each intended host. Hook/archive tests do not prove model behavior or native choice rendering.
+Test an installed candidate in each intended host to verify agent behavior and native choice rendering.
 
 | Scenario | Required outcome |
 | --- | --- |

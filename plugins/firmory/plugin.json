@@ -23,7 +23,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Firmory",
-        "shortDescription": "Save and use skills with @firmory",
+        "shortDescription": "Save and use skills",
         "longDescription": "Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.\n\nSave it in one line — @firmory save this. Steps, tools, files and memory stay together.\n\nInstall once, use every skill — Connect Firmory one time. Every skill is ready in every agent.\n\nAlways the latest version — When a skill gets better, everyone runs the new one.\n\nFor your team, or for everyone — Keep it inside your team, or open-source it.\n\nPick up what others share with you: open a Firmory link, see what is shared with you, or use an open-source skill by its address. Open-source skills can also be downloaded for other AI tools; your team's private skills stay inside Firmory and work in every agent connected to it. Your team's projects, files and their history stay one question away.",
         "developerName": "Firmory",
         "category": "Productivity",
@@ -40,7 +40,7 @@
         "logo": "./assets/logo-blue.png",
         "composerIcon": "./assets/composer-blue.png",
         "defaultPrompt": [
-          "@firmory save this as a skill",
+          "Save this as a skill",
           "Find a skill for writing release notes and use it",
           "Show me the skills shared with me"
         ]
