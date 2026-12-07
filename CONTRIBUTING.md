@@ -1,6 +1,6 @@
 # Contributing
 
-This repository contains the Firmory plugin package and its two marketplace catalogs. Start with the [README](README.md) and [maintainer guide](docs/maintaining.md).
+This repository contains the Firmory plugin package and its two marketplace catalogs. Before changing the plugin, read the [development and OpenAI submission rules](AGENTS.md). The [README](README.md) describes the plugin and the [maintainer guide](docs/maintaining.md) covers packaging and release.
 
 ## Report a problem
 
