@@ -3,7 +3,6 @@ import contextlib
 import importlib.util
 import io
 import json
-import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,6 +16,20 @@ build = build_distribution.build
 
 
 class DistributionTests(unittest.TestCase):
+    def assert_installer_language(self, archive):
+        for name in archive.namelist():
+            path = Path(name)
+            if path.suffix not in ('.md', '.json'):
+                continue
+            text = archive.read(name).decode()
+            if path.name == 'plugin.json' and '.claude-plugin' not in path.parts:
+                manifest = json.loads(text)
+                publication = manifest['extensions']['com.openai']['publication']
+                translations = publication.pop('translations')
+                self.assertTrue({'zh-CN', 'zh-TW'}.issubset(translations))
+                text = json.dumps(manifest, ensure_ascii=False)
+            self.assertNotRegex(text, r'[\u3400-\u4dbf\u4e00-\u9fff]', name)
+
     def test_preview_instructions_match_the_packaged_server(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
@@ -39,6 +52,7 @@ class DistributionTests(unittest.TestCase):
                             manifest = json.loads(archive.read(name))
                             self.assertEqual(manifest['name'], 'firmory-preview')
                             if '.claude-plugin/' not in name:
+                                self.assertNotIn('translations', manifest['extensions']['com.openai']['publication'])
                                 self.assertEqual(manifest['extensions']['com.openai']['interface']['displayName'],
                                                  'Firmory Preview')
                                 prompts = manifest['extensions']['com.openai']['interface']['defaultPrompt']
@@ -139,17 +153,14 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn('skills/firmory/references/production-library.md', names)
                 self.assertIn('skills/firmory/scripts/codex_oauth.py', names)
                 self.assertIn('skills/sync/SKILL.md', names)
-                for name in names:
-                    if name.endswith(('.md', '.json')):
-                        self.assertIsNone(re.search(r'[\u3400-\u4dbf\u4e00-\u9fff]', archive.read(name).decode()), name)
+                self.assert_installer_language(archive)
             with ZipFile(output / 'firmory-1.0.1-claude-code.zip') as archive:
                 catalog = json.loads(archive.read('firmory-claude-code/.claude-plugin/marketplace.json'))
                 self.assertEqual(catalog['name'], 'firmory-plugins')
                 self.assertIn('firmory-claude-code/plugins/firmory/.claude-plugin/plugin.json', archive.namelist())
                 for name in archive.namelist():
                     self.assertNotIn('hooks', Path(name).parts, name)
-                    if name.endswith(('.md', '.json')):
-                        self.assertIsNone(re.search(r'[\u3400-\u4dbf\u4e00-\u9fff]', archive.read(name).decode()), name)
+                self.assert_installer_language(archive)
 
 
     def test_desktop_uses_discovery_and_portal_has_explicit_oauth(self):
@@ -178,6 +189,16 @@ class DistributionTests(unittest.TestCase):
                 self.assertNotIn('onboardingSkill', metadata)
                 self.assertLessEqual(len(metadata['interface']['shortDescription']), 30)
                 self.assertNotIn('@', metadata['interface']['defaultPrompt'][0])
+                translations = metadata['publication']['translations']
+                public_listing = json.loads(public.read('plugin.json'))['extensions']['com.openai']
+                self.assertEqual(translations, public_listing['publication']['translations'])
+                for locale in ('zh-CN', 'zh-TW'):
+                    with self.subTest(locale=locale):
+                        listing = translations[locale]
+                        self.assertEqual(set(listing), {'subtitle', 'description'})
+                        self.assertLessEqual(len(listing['subtitle']), 30)
+                        for field in ('subtitle', 'description'):
+                            self.assertRegex(listing[field], r'[\u3400-\u4dbf\u4e00-\u9fff]')
                 self.assertIn('skills/sync/SKILL.md', review.namelist())
                 for archive in (public, review, marketplace):
                     self.assertFalse(any('skills/setup/' in name for name in archive.namelist()))

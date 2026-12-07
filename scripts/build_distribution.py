@@ -149,7 +149,9 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
     if env == 'preview':
         portable['name'] = claude['name'] = PREVIEW_NAME
         portable['description'] = claude['description'] = 'Save what worked as a skill and use every skill in the Firmory preview workspace'
-        interface = portable['extensions']['com.openai']['interface']
+        openai = portable['extensions']['com.openai']
+        openai['publication'].pop('translations', None)
+        interface = openai['interface']
         interface['displayName'] = PREVIEW_LABEL
         interface['shortDescription'] = 'Connect to Firmory preview'
         interface['longDescription'] = 'Try Firmory in its preview workspace: turn what worked in a chat into a skill, use your team\'s skills and open-source skills, and share a skill when you are ready.'
