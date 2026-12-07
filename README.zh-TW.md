@@ -2,15 +2,15 @@
 
 # Firmory
 
-**在共享的數位資產上延續創作**
+**儲存 AI Skills，與團隊分享有效的方法**
 
-在 Codex 或 Claude Code 連接 Firmory 工作空間，尋找專案、選取文件，並追溯它使用的來源版本。
+在 Codex 或 Claude Code 連接 Firmory，將對話中調整好的方法保存為 Skill，保留步驟、檔案與經驗，供下一個任務或團隊成員使用。ChatGPT 與 Claude 請參考[平台接入指南](https://firmory.ai/integrations/)。
 
 [English](README.md) · 繁體中文
 
 [官網](https://firmory.ai/) · [安裝指南（英文）](docs/installation.md) · [版本紀錄（英文）](CHANGELOG.md) · [回報問題](https://github.com/DepsilonAI/firmory-plugins/issues/new/choose)
 
-**[目前版本 1.1.5 與下載](README.md#zip-downloads)**（下方為 1.1.2 操作說明） · [MCP 端點](https://firmory.ai/mcp)。套件由 Firmory 自有的 marketplace 提供。
+**[目前版本 1.1.5 與下載](README.md#zip-downloads)** · [MCP 端點](https://firmory.ai/mcp)。套件由 Firmory 自有的 marketplace 提供。
 
 ## Codex
 
@@ -20,7 +20,7 @@ codex plugin add firmory@firmory-plugins
 codex -c 'mcp_servers.firmory_cloud.url="https://firmory.ai/mcp"' mcp login firmory_cloud --scopes user:org:read --oauth-client-registration cimd
 ```
 
-在瀏覽器完成登入與授權，再開新對話執行 Firmory 設定，確認連接的團隊。桌面版安裝方式見[安裝指南](docs/installation.md)。
+在瀏覽器完成登入與授權，詢問 Firmory 可存取的團隊與工作空間。桌面版安裝方式見[安裝指南](docs/installation.md)。
 
 ## Claude Code
 
@@ -29,15 +29,16 @@ claude plugin marketplace add DepsilonAI/firmory-plugins
 claude plugin install firmory@firmory-plugins
 ```
 
-開新對話，在 `/mcp` 選擇 Firmory 雲端連線並完成授權，再執行 `/firmory:setup`。需要有團隊存取權限的 Firmory 帳號，不需要安裝本機 Firmory CLI。
+開新對話，在 `/mcp` 選擇 Firmory 雲端連線並完成授權，再詢問可存取的團隊與工作空間，不需要獨立的 setup 指令。需要有團隊存取權限的 Firmory 帳號，不需要安裝本機 Firmory CLI。
 
-## 開始提問
+## 保存並重用第一個 Skill
 
-- 顯示我的工作空間中可用的專案和檔案。
-- 找出專案簡報，整理目標和關鍵決策。
-- 開啟「Welcome.pdf」，整理重點。
+1. 在 AI 對話中完成一個實際任務，保留讓結果符合需求的調整。
+2. 在同一段對話要求：「用 Firmory 將剛才的步驟保存為可重用的 Skill。」檢查工作空間、可見範圍、步驟與附件，並核對返回的 Skill 連結和修訂版本。
+3. 開新對話，連接同一團隊，要求：「使用 Firmory 的『Skill 名稱』完成這個任務。」提供新的輸入，確認讀取的 Skill 和版本。
+4. 私密團隊分享需要付費方案。選擇接收者以及檔案、經驗和記憶的分享範圍。編輯會建立 revision；發佈更新後才替換共用 release。Pull 副本與 pin 版本有各自的更新控制。
 
-Firmory 會傳回團隊有權查看的紀錄。若想追問某份文件或某個版本，可在同一個 Codex 或 Claude Code 對話繼續。
+Skill 會沿用工作空間的可見範圍，公開工作空間中的初始版本可能已公開。Markdown 匯入、目錄 Skill 重用及 GitHub 專案檔案同步是不同流程；手動匯入時請保留原始授權與署名。
 
 ## 資料如何使用
 

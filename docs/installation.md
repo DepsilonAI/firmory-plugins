@@ -1,6 +1,6 @@
 # Install, update, and remove Firmory
 
-[Back to README](../README.md) · [Illustrated installation guide](https://firmory.ai/plugins)
+[Back to README](../README.md) · [Illustrated installation guide](https://firmory.ai/user-guide/)
 
 ## ZIP installation
 
@@ -37,6 +37,15 @@ Expect the package `firmory@firmory-plugins` and the `firmory` and `sync` skills
 In Codex, use `codex plugin list` or the Plugins panel to find Firmory. In either client, inspect the package’s two skills and the remote MCP server configuration. A configured server URL does not prove that the server is reachable or authenticated.
 
 The remote service is `https://firmory.ai/mcp`. The standalone Codex CLI may not list plugin-managed servers; inspect the installed plugin connection in the app. A 401 before sign-in is expected. Verify the **team name from the successful answer to your workspace question**. A successful install or a browser redirect alone is not a workspace verification.
+
+## Save and reuse your first skill
+
+1. Finish a useful task in your AI conversation, including the adjustments that made the result work.
+2. In that same conversation, ask: **Use Firmory to save the steps we just followed as a reusable skill.** Review the workspace, visibility, steps, and supporting material. Check the returned skill link and revision.
+3. Start a new conversation with Firmory connected. Ask: **Use the “[skill name]” skill from Firmory to [task].** Replace the placeholders and supply a new input. Confirm the skill and version that were read.
+4. For private team sharing, use a paid plan and choose recipients and supporting material. Edits create revisions; publish an update when it should replace the shared release. Pulled skills and pinned versions have their own update controls.
+
+A skill follows its workspace visibility; an initial release in a public workspace may already be public. For GitHub skills, importing Markdown, reusing a reviewed catalog entry, and syncing repository files are separate workflows. Keep the original licence and credits when importing a file yourself.
 
 ## Update
 

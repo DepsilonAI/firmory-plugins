@@ -2,9 +2,9 @@
 
 # Firmory
 
-**Build on shared digital assets**
+**Save and share AI skills with your team.**
 
-Connect Codex or Claude Code to your Firmory workspace. Find a project, pick a file, and trace the versions recorded as its sources.
+Connect Codex or Claude Code to your Firmory skill library. Save the method you refined in conversation, keep its steps, files, and lessons together, and reuse it in the next task. For ChatGPT or Claude, follow the [platform setup guides](https://firmory.ai/integrations/).
 
 English · [繁體中文](README.zh-TW.md)
 
@@ -14,7 +14,7 @@ English · [繁體中文](README.zh-TW.md)
 
 ## ZIP downloads
 
-[Codex ZIP](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.1.5/firmory-1.1.5-codex.zip) · [Open Firmory in Codex](https://chatgpt.com/plugins/plugin_asdk_app_6ae80f414a488191a582e24283b42d9b) · [Claude Code ZIP](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.1.5/firmory-1.1.5-claude-code.zip) · [Illustrated installation guide](https://firmory.ai/download#plugins)
+[Codex ZIP](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.1.5/firmory-1.1.5-codex.zip) · [Open Firmory in Codex](https://chatgpt.com/plugins/plugin_asdk_app_6ae80f414a488191a582e24283b42d9b) · [Claude Code ZIP](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.1.5/firmory-1.1.5-claude-code.zip) · [Illustrated installation guide](https://firmory.ai/user-guide/)
 
 Drag the Codex ZIP into **Customize → Plugins** without extracting it, or use the GitHub install commands below for Codex CLI. Extract the Claude Code ZIP and follow its README.
 
@@ -37,13 +37,14 @@ claude plugin install firmory@firmory-plugins
 
 Start a new session. Use `/mcp` to authenticate the Firmory cloud connection, then ask "Show me the projects and files available in my workspace". Access requires a Firmory account with team access. No local Firmory CLI is needed.
 
-## Start a conversation
+## Save and reuse your first skill
 
-- Show me the projects and files available in my workspace
-- Find the project brief and summarize its goals and key decisions
-- Open "Welcome.pdf" and summarize its key points
+1. Finish a useful task in your AI conversation, including the adjustments that made the result work.
+2. In that same conversation, ask: **Use Firmory to save the steps we just followed as a reusable skill.** Review the workspace, visibility, steps, and supporting material. Check the returned skill link and revision.
+3. Start a new conversation with Firmory connected. Ask: **Use the “[skill name]” skill from Firmory to [task].** Replace the placeholders and supply a new input. Confirm the skill and version that were read.
+4. For private team sharing, use a paid plan and choose recipients and supporting material. Edits create revisions; publish an update when it should replace the shared release. Pulled skills and pinned versions have their own update controls.
 
-Firmory returns records visible to your team. You can follow up about a file or version in the same Codex or Claude Code conversation.
+A skill follows its workspace visibility; an initial release in a public workspace may already be public. For GitHub skills, importing Markdown, reusing a reviewed catalog entry, and syncing repository files are separate workflows. Keep the original licence and credits when importing a file yourself.
 
 ## Data and access
 
