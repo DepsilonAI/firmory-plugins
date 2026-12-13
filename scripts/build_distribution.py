@@ -153,7 +153,7 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
     plugin_path = PLUGIN_PATH
     if env == 'preview':
         portable['name'] = claude['name'] = PREVIEW_NAME
-        portable['description'] = claude['description'] = 'Save what worked as a skill and use every skill in the Firmory preview workspace'
+        portable['description'] = claude['description'] = 'Save and use skills available to your account in Firmory Preview'
         interface = portable['extensions']['com.openai']['interface']
         interface['displayName'] = PREVIEW_LABEL
         interface['shortDescription'] = 'Connect to Firmory preview'
@@ -220,7 +220,10 @@ def build(env, release_version, destination, review_cases=None, demo_recording_u
             if not demo_recording_url.startswith('https://'):
                 raise ValueError('The review recording must use a public HTTPS URL')
             openai['review']['demo_recording_url'] = demo_recording_url
-        openai['publication']['release_notes'] = f'Firmory {release_version}: save what worked in a chat as a skill with @firmory, use your team\'s skills and open-source skills in every connected agent, always in their latest version, and pick up what others share with you.'
+        openai['publication']['release_notes'] = (
+            f'Firmory {release_version} clarifies who can see a new skill before saving, '
+            'handles locked links and pinned versions, and checks for local download conflicts.'
+        )
         upload['plugin.json'] = json_bytes(portable)
     if env == 'production':
         all_files = {**marketplace, **upload}

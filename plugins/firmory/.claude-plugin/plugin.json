@@ -1,7 +1,7 @@
 {
   "name": "firmory",
-  "version": "1.2.0",
-  "description": "Save what worked as a skill and use every skill with @firmory",
+  "version": "1.2.1",
+  "description": "Save a workflow as a skill and use skills you have access to with @firmory",
   "author": {
     "name": "Firmory",
     "url": "https://firmory.ai",

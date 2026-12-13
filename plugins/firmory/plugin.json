@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "firmory",
-  "version": "1.2.0",
-  "description": "Save what worked as a skill and use every skill with @firmory",
+  "version": "1.2.1",
+  "description": "Save a workflow as a skill and use skills you have access to with @firmory",
   "author": {
     "name": "Firmory",
     "url": "https://firmory.ai",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Firmory",
         "shortDescription": "Save and use skills with @firmory",
-        "longDescription": "Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.\n\nSave it in one line — @firmory save this. Steps, tools, files and memory stay together.\n\nInstall once, use every skill — Connect Firmory one time. Every skill is ready in every agent.\n\nAlways the latest version — When a skill gets better, everyone runs the new one.\n\nFor your team, or for everyone — Keep it inside your team, or open-source it.\n\nPick up what others share with you: open a Firmory link, see what is shared with you, or use an open-source skill by its address. Open-source skills can also be downloaded for other AI tools; your team's private skills stay inside Firmory and work in every agent connected to it. Your team's projects, files and their history stay one question away.",
+        "longDescription": "Turn a method that worked in a chat into a reusable skill. Ask @firmory to find a skill, open a shared link, or save a workflow with its steps and the files you choose.\n\nCheck the workspace and who can see a new skill before saving. Your workspace may make new skills public. Use your connected account for private or restricted skills. A link alone does not grant access.\n\nUse the version available to you. A workspace copy can stay pinned to an earlier release. Download open-source skills on request, or use them through Firmory.",
         "developerName": "Firmory",
         "category": "Productivity",
         "capabilities": [

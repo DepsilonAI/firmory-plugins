@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1
+
+- The desktop ZIPs now include the local sync reminder already on the main branch. It supplies context after local edits without uploading files. The OpenAI review ZIP excludes desktop hooks.
+
+- Check who can see a new skill before saving or uploading files. Ask before a potentially public save.
+- Use the account that has access to a restricted skill. Stop on a locked response without trying to download, record a run, or suggest a purchase.
+- Keep the environment and team in links returned by Firmory. Read the requested release, including pinned copies, and check for local name conflicts before downloading.
+- Allow supported public reads without selecting an unrelated workspace.
+
 ## 1.2.0 — save, use and share skills with @firmory (2026-12-07)
 
 - Rewrite the Firmory skill around its main purpose, in this order: save what worked in a conversation as a skill (Steps, Tools, Files, Memory) with `library_submit`, show the receipt, relay the server's plan note verbatim, undo with `undo_save` and stop with `set_saving`; find and use the team's skills and open-source skills, read from Firmory at run time so every run uses the latest version, and record runs; pull what others shared; share a skill through the server's prepare and confirm flow.

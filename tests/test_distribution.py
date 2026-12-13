@@ -17,6 +17,35 @@ build = build_distribution.build
 
 
 class DistributionTests(unittest.TestCase):
+    def test_access_and_version_guidance_ships_to_both_clients_and_portal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            cases = BUILDER.parents[1] / 'docs/openai-test-cases.json'
+            with contextlib.redirect_stdout(io.StringIO()):
+                build('preview', None, output)
+                build('production', '1.2.1', output, review_cases=cases)
+            archives = list(output.glob('*.zip'))
+            self.assertEqual(len(archives), 8)
+            for path in archives:
+                with self.subTest(archive=path.name), ZipFile(path) as archive:
+                    guide, = [n for n in archive.namelist() if n.endswith('/references/production-library.md')]
+                    folder = guide.split('references/')[0]
+                    for name in (folder + 'SKILL.md', guide):
+                        text = archive.read(name).decode()
+                        self.assertIn('locked: true', text)
+                        self.assertIn('public immediately', text)
+                        self.assertNotIn('New skills are private', text)
+                        self.assertNotIn('Relay the plan note verbatim', text)
+                    instructions = archive.read(guide)
+                    for marker in (b'skill.webUrl', b'/k/', b'pinned', b'conflicts'):
+                        self.assertIn(marker, instructions)
+                    for name in archive.namelist():
+                        if name.endswith('plugin.json'):
+                            description = archive.read(name).lower()
+                            self.assertNotIn(b'every skill', description)
+                            self.assertNotIn(b'always the latest', description)
+                            self.assertNotIn(b'always in their latest version', description)
+
     def test_preview_instructions_match_the_packaged_server(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

@@ -4,7 +4,7 @@
     "name": "Firmory"
   },
   "metadata": {
-    "description": "Save what worked as a skill and use every skill with @firmory"
+    "description": "Save a workflow as a skill and use skills you have access to with @firmory"
   },
   "plugins": [
     {

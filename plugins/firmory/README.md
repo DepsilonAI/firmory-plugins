@@ -1,17 +1,8 @@
 # Firmory
 
-Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.
+Use a skill from Firmory in a chat, or turn a method that worked into a skill. Connect Firmory in each client where you want to use it. If prompted, sign in and select the team for your task. You can ask to change teams or accounts.
 
-- **Save it in one line** — @firmory save this. Steps, tools, files and memory stay together.
-- **Install once, use every skill** — Connect Firmory one time. Every skill is ready in every agent.
-- **Always the latest version** — When a skill gets better, everyone runs the new one.
-- **For your team, or for everyone** — Keep it inside your team, or open-source it.
-
-Ask for a skill and your agent finds it among your team's skills and open-source skills, then runs it with its steps, tools, files and memory, read from Firmory at that moment. Open a Firmory link someone sent you, see what is shared with you, or use an open-source skill by its address. Open-source skills can also be downloaded for other AI tools when you ask; your team's private skills stay inside Firmory and work in every agent connected to it. Your team's projects, files and their versions are one question away too.
-
-Ask directly. If sign-in is needed, authorize your team in the browser and the task continues; no separate setup question is required. Ask to change teams when you need another team.
-
-The plugin connects to its configured `firmory_cloud` service over HTTPS. The host sends tool arguments, such as a search term, a skill or file identifier, or the content you ask to save, to Firmory. The service returns what the signed-in team may see. Firmory saves only when you ask, shows what it saved and who can see it, and lets you undo it. Running a skill records the run, so your team can see what gets reused. Follow-up questions stay in the current client conversation.
+The plugin connects to its configured `firmory_cloud` service over HTTPS. Your client sends the arguments for each tool call, such as a search term, a file ID or the content you ask to save. Access depends on your account and workspace permissions. Running a skill can record usage for your team. Supported local clients can also sync linked files automatically if you explicitly enable this for a specific workspace and project.
 
 [Product](https://firmory.ai/) · [Support](https://firmory.ai/#faq) · [Privacy](https://firmory.ai/privacy) · [Terms](https://firmory.ai/terms)
 
@@ -26,10 +17,11 @@ The plugin connects to its configured `firmory_cloud` service over HTTPS. The ho
 
 ## What you can ask
 
-- **Save what worked:** Say "@firmory save this" at the end of a chat that went well. Firmory saves the steps, the tools used, the files needed from your team's Resources and what was learned, then shows what it saved and who can see it. Say "undo" to take it back or "stop saving" to pause.
-- **Use a skill:** Describe what you need. Firmory finds it among your team's skills and open-source skills and runs the latest version with its files and memory.
-- **Pick up what others shared:** Give Firmory a link someone sent you, or ask what is shared with you.
-- **Share a skill:** Say "share this skill". New skills are private; you review what becomes public, hide names you don't want shown, and confirm in Firmory before anything is shared.
+- **Use a skill.** Describe a task, paste a Firmory link or ask what others have shared with you. The agent reads the skill and its available files and memory through Firmory. You don’t need to install each skill separately.
+- **Check access.** Free public skills are open source. Use private team skills through Firmory with the right team selected. For a paid skill, sign in with the account that already unlocked it. A link alone doesn’t grant access.
+- **Check the version.** A skill added to your workspace can be pinned to an earlier version. Review available updates before switching. Downloaded copies of open-source skills stay at the version you downloaded.
+- **Save a skill.** Say “@firmory save this” to capture the steps, tools, files and memory. Check the workspace and who can see new skills before saving. The default can be public. Check the save result for the destination, visibility and any undo option.
+- **Share a skill.** Ask “Who can see this skill?” Review the intended audience, files and memory before confirming a change to sharing.
 
 See the [Firmory skills guide](skills/firmory/references/production-library.md) for how the agent carries out each step.
 
