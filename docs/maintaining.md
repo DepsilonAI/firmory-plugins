@@ -21,7 +21,7 @@ Inspect the JSON files for matching identity and versions, local catalog paths, 
 
 Then test installation from a disposable client profile: register the local repository as a marketplace, install `firmory@firmory-plugins`, and inspect the installed components. Confirm both clients load the two skills and the `firmory_cloud` configuration. Exercise update and removal when changing package versions or catalog behavior.
 
-Exercise the main skill flows against both services before a release: save with "@firmory save this" (receipt, plan note, undo, stop saving), find and use a team skill and an open-source skill, read a share link, "shared with me" and a public address, and decline downloading a team-private skill. The production service can run an older backend that lacks some tools (for example `search_skills`, `public_read`, `download_skill`, `undo_save`, `prepare_skill_share` and `switch_team`); confirm the instructions fall back instead of calling them. The scenarios are listed in [skill, team and sync interactions](team-and-sync-interactions.md).
+Exercise the main skill flows against both services before a release: save with "@firmory save this" (visibility check, receipt, undo, stop saving), find and use a team skill and an open-source skill, read a share link, "shared with me" and a public address, and decline downloading a team-private skill. The production service can run an older backend that lacks some tools (for example `search_skills`, `public_read`, `download_skill`, `undo_save`, `prepare_skill_share` and `switch_team`); confirm the instructions fall back instead of calling them. The scenarios are listed in [skill, team and sync interactions](team-and-sync-interactions.md).
 
 Record the client versions and exact commands in the pull request. The GitHub release workflow runs the Python tests. Run Claude CLI validation separately to check package structure.
 
@@ -30,7 +30,7 @@ Record the client versions and exact commands in the pull request. The GitHub re
 The GitHub release workflow publishes the two client ZIPs and their checksum file from the version on `main`. To reproduce those installers locally, run:
 
 ```sh
-python3 scripts/build_distribution.py --env production --release-version 1.2.0 --public-only
+python3 scripts/build_distribution.py --env production --release-version 1.2.1 --public-only
 ```
 
 The public GitHub Release contains the Codex ZIP, Claude Code ZIP, and their checksums. The OpenAI review archive is a separate portal submission and is not a public installer.

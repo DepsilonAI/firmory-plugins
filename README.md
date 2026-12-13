@@ -2,24 +2,22 @@
 
 # Firmory
 
-**Turn what worked in a chat into a skill. Keep it for your team, or open-source it for everyone. Nothing to install — just @firmory.**
+Use a skill from Firmory in a chat, or turn a method that worked into a skill. Connect Firmory in each client you use, such as Codex, ChatGPT or Claude Code.
 
-- **Save it in one line** — @firmory save this. Steps, tools, files and memory stay together.
-- **Install once, use every skill** — Connect Firmory one time. Every skill is ready in every agent.
-- **Always the latest version** — When a skill gets better, everyone runs the new one.
-- **For your team, or for everyone** — Keep it inside your team, or open-source it.
-
-Firmory works in Codex, ChatGPT and Claude Code. Skills don't need to be installed into each agent one by one: connect Firmory once and every skill your team saved, and every open-source skill, is ready to use, always in its latest version, with its files and memory. Open a Firmory link someone sent you or see what is shared with you. Open-source skills can also be downloaded for other AI tools; your team's private skills are used through Firmory.
+- **Use a skill.** Describe a task or paste a Firmory link. You can run skills you have access to without installing each one separately.
+- **Save a skill.** Say “@firmory save this” to capture the steps, tools, files and memory. Check the workspace and who can see new skills before saving. The workspace default can be public.
+- **Check access.** Free public skills are open source. Use private team skills through Firmory with the right team selected. For a paid skill, sign in with the account that already unlocked it. A link alone doesn’t grant access.
+- **Check the version.** A skill added to your workspace can be pinned to an earlier version. Review available updates before switching. Downloaded copies of open-source skills stay at the version you downloaded.
 
 English · [繁體中文](README.zh-TW.md)
 
 [Website](https://firmory.ai/) · [Installation guide](docs/installation.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/DepsilonAI/firmory-plugins/issues/new/choose)
 
-**Version 1.2.0** · [MCP endpoint](https://firmory.ai/mcp). This package is distributed from Firmory’s own marketplace.
+**Version 1.2.1** · [MCP endpoint](https://firmory.ai/mcp). This package is distributed from Firmory’s own marketplace.
 
 ## Get Firmory
 
-[Download for Codex](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.2.0/firmory-1.2.0-codex.zip) · [Open Firmory in Codex or ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae80f414a488191a582e24283b42d9b) · [Download for Claude Code](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.2.0/firmory-1.2.0-claude-code.zip) · [Illustrated installation guide](https://firmory.ai/download#plugins)
+[Download for Codex](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.2.1/firmory-1.2.1-codex.zip) · [Open Firmory in Codex or ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae80f414a488191a582e24283b42d9b) · [Download for Claude Code](https://github.com/DepsilonAI/firmory-plugins/releases/download/v1.2.1/firmory-1.2.1-claude-code.zip) · [Illustrated installation guide](https://firmory.ai/download#plugins)
 
 Drag the Codex download (a ZIP file) into **Customize → Plugins** without extracting it, or use the GitHub install commands below for Codex CLI. Extract the Claude Code download and follow its README.
 
@@ -49,13 +47,15 @@ Start a new session. Use `/mcp` to authenticate the Firmory cloud connection, th
 - Show me the skills shared with me
 - Show me the projects and files available in my workspace
 
-Firmory returns what your team may see. You can follow up about a skill, a file or a version in the same Codex or Claude Code conversation.
+Firmory returns content your account and team permissions allow. You can follow up about a skill, a file or a version in the same Codex or Claude Code conversation.
 
 For how the agent saves, uses and shares skills, including files from your team's Resources, see the [Firmory skills guide](plugins/firmory/skills/firmory/references/production-library.md).
 
 ## Data and access
 
-The host sends the arguments needed for each tool call to Firmory, such as a search term, a skill or file identifier, or the content you ask to save. Firmory controls which tools and records the account can access. Firmory saves only when you ask, shows what it saved and who can see it, and lets you undo it. Running a skill records the run, so your team can see what gets reused. Never paste credentials into a chat or issue. See the [plugin description](plugins/firmory/README.md), [privacy policy](https://firmory.ai/privacy), and [terms](https://firmory.ai/terms).
+Your client sends the arguments for each tool call to Firmory, such as a search term, a file ID or the content you ask to save. Access depends on your account and workspace permissions. After a save, check the result for the destination and visibility. If the save includes an undo option, you can ask Firmory to undo it.
+
+Running a skill can record usage for your team. On supported local clients, you can explicitly enable automatic sync for linked files in a specific workspace and project. Never paste credentials into a chat or issue. See the [plugin description](plugins/firmory/README.md), [privacy policy](https://firmory.ai/privacy) and [terms](https://firmory.ai/terms).
 
 ## Repository layout
 
