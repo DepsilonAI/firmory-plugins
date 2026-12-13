@@ -33,7 +33,13 @@ class DistributionTests(unittest.TestCase):
                     for name in (folder + 'SKILL.md', guide):
                         text = archive.read(name).decode()
                         self.assertIn('locked: true', text)
-                        self.assertIn('public immediately', text)
+                        self.assertNotIn('public immediately', text)
+                        self.assertIn('Public listings and updates require approval', text)
+                        self.assertIn('explicit permission for public visibility', text)
+                        for marker in ('confirmation.publicationStatus', 'in_review', 'unavailable',
+                                       'ready', 'confirmation.shared.card.url', 'older server',
+                                       'latest revision was approved'):
+                            self.assertIn(marker, text)
                         self.assertNotIn('New skills are private', text)
                         self.assertNotIn('Relay the plan note verbatim', text)
                     instructions = archive.read(guide)
